@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Web Page</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 20px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .light-mode {
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    .dark-mode {
+      background-color: #1e1e1e;
+      color: #f4f4f4;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #0078d4;
+      color: white;
+      font-size: 16px;
+    }
+    #clock {
+      font-size: 2em;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body class="light-mode">
+  <div class="container">
+    <h1>Welcome to My Interactive Page</h1>
+    <p>Click the button to toggle between light and dark mode.</p>
+    <button onclick="toggleTheme()">Toggle Theme</button>
+    <div id="clock"></div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      document.body.classList.toggle('light-mode');
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const timeString = now.toLocaleTimeString();
+      document.getElementById('clock').textContent = timeString;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); // initial call
+  </script>
+</body>
+</html>

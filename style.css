@@ -1,0 +1,19 @@
+
+        body {
+            background-color:bisque;
+            height: 1px;
+        }
+        h1{
+            color:palevioletred;
+            background-color:aliceblue;
+            border-color: aliceblue;            
+        }
+        h2{
+            color: chocolate;
+        }
+        p{
+            background-color:blue;
+            color:crimson;
+            font-size: 23px;
+            
+        }

@@ -1,0 +1,431 @@
+
+    <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sel Musik — Marketplace Les & Kelas Musik</title>
+  <meta name="description" content="Marketplace les & kelas musik. Temukan guru, jadwal, dan paket belajar yang pas dengan gaya kamu."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy: #0b1d3a;          /* biru donker inti */
+      --navy-600:#102a56;       /* variasi lebih terang */
+      --navy-700:#0f274f;
+      --ink: #0a1324;
+      --blue:#2d5bff;           /* aksen */
+      --blue-300:#7ea2ff;
+      --ice:#f5f8ff;            /* putih kebiruan */
+      --white:#ffffff;
+      --glass: rgba(255,255,255,.08);
+      --muted:#b7c2dd;
+      --shadow: 0 10px 30px rgba(10, 19, 36, .25);
+      --radius: 18px;
+      --radius-lg: 28px;
+      --transition: 300ms cubic-bezier(.2,.7,.2,1);
+    }
+
+    /* Reset ringkas */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      color:var(--ice);
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-700) 100%);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+
+    /* Layout */
+    .container{width:min(1100px, 92vw);margin-inline:auto}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(130%) blur(10px);
+      background:linear-gradient(180deg, rgba(11,29,58,.9) 0%, rgba(11,29,58,.6) 100%);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:.75rem;align-items:center}
+    .logo{
+      width:42px;height:42px;border-radius:12px;
+      background:radial-gradient(120% 120% at 20% 0%, var(--blue) 0%, #13306e 40%, #0b1d3a 70%);
+      box-shadow: inset 0 0 18px rgba(255,255,255,.15), 0 10px 20px rgba(0,0,0,.25);
+      position:relative;overflow:hidden
+    }
+    .logo::after{content:"♪";position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:white;font-size:22px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+    .brand h1{font-size:1.05rem;letter-spacing:.4px;margin:0;font-weight:700}
+    .nav-actions{display:flex;gap:.6rem;align-items:center}
+    .btn{padding:.65rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--ice);cursor:pointer;transition:transform var(--transition), background var(--transition), border-color var(--transition);}
+    .btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25);}
+    .btn.primary{background:linear-gradient(90deg, var(--blue) 0%, #1e3a8a 100%);color:white;border:none;box-shadow:0 8px 24px rgba(45,91,255,.3)}
+    .btn.primary:hover{filter:brightness(1.05)}
+
+    /* Hero */
+    .hero{position:relative;padding:68px 0 40px;overflow:hidden}
+    .wave{position:absolute;left:50%;transform:translateX(-50%);width:140%;height:240px;top:-120px;opacity:.6;pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}
+    .hero h2{font-size:clamp(1.8rem, 3.5vw, 3rem);line-height:1.15;margin:.2rem 0 .4rem;font-weight:800}
+    .sub{color:var(--blue-300);font-weight:500;margin-bottom:10px}
+    .lead{color:#d5def7;opacity:.95;margin:0 0 18px;max-width:58ch}
+    .searchbar{display:flex;gap:.6rem;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:.6rem;border-radius:999px;backdrop-filter:blur(6px)}
+    .searchbar input{flex:1;min-width:240px;padding:.7rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);color:var(--ice);outline:none}
+
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:14px 16px;text-align:center}
+    .stat strong{font-size:1.1rem}
+
+    /* Filters */
+    .filters{position:sticky;top:72px;z-index:40;margin:16px 0 8px}
+    .filterbar{display:flex;gap:.5rem;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:10px;border-radius:999px}
+    .chip{padding:.4rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);cursor:pointer;background:rgba(255,255,255,.04);transition:all var(--transition);font-size:.92rem;color:#dbe5ff}
+    .chip.active,.chip:hover{background:linear-gradient(90deg, rgba(45,91,255,.35), rgba(16,42,86,.7));border-color:rgba(255,255,255,.22)}
+
+    /* Cards */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{position:relative;border-radius:var(--radius-lg);background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);overflow:hidden;box-shadow:var(--shadow);transform:translateY(0);transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition)}
+    .card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(0,0,0,.35);border-color:rgba(255,255,255,.18)}
+    .thumb{aspect-ratio:16/10;background:radial-gradient(120% 120% at 10% 10%, rgba(45,91,255,.7), rgba(16,42,86,1) 40%, rgba(11,29,58,1) 85%);position:relative;overflow:hidden}
+    .thumb::after{content:"";position:absolute;inset:0;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="%23ffffff" stop-opacity="0.2"/><stop offset="1" stop-color="%23ffffff" stop-opacity="0"/></linearGradient></defs><g opacity="0.2"><circle cx="120" cy="120" r="80" fill="url(%23g)"/><circle cx="420" cy="160" r="60" fill="url(%23g)"/><circle cx="650" cy="220" r="90" fill="url(%23g)"/></g></svg>');mix-blend-mode:screen;opacity:.6}
+    .badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);padding:.35rem .6rem;border-radius:999px;font-size:.8rem;border:1px solid rgba(255,255,255,.18)}
+    .content{padding:14px 14px 16px}
+    .title{margin:0 0 6px;font-size:1.05rem;font-weight:700}
+    .meta{display:flex;gap:10px;align-items:center;color:#c7d5ff;font-size:.9rem;margin-bottom:6px}
+    .stars{letter-spacing:1px}
+    .price{font-weight:700;color:#e9f0ff}
+    .card .actions{display:flex;gap:.6rem;align-items:center;margin-top:10px}
+    .ghost{background:transparent;border:1px dashed rgba(255,255,255,.18)}
+
+    /* CTA section */
+    .cta{margin:34px 0 80px;position:relative}
+    .cta-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;padding:24px;border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04))}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;color:#b6c5ee}
+
+    /* Floating musical notes */
+    .notes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .note{position:absolute;bottom:-40px;font-weight:700;opacity:.18;filter:blur(.1px)}
+
+    /* Reveal animations */
+    .reveal{opacity:0;transform:translateY(12px) scale(.98)}
+    .reveal.in{opacity:1;transform:none;transition:all 700ms cubic-bezier(.2,.7,.2,1)}
+
+    /* Accessibility: reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      .reveal,.card,.btn{transition:none}
+      .notes{display:none}
+    }
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr 1fr}
+      .cta-inner{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="notes" aria-hidden="true" id="notes-layer"></div>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>DoNkerMusic</h1>
+      </div>
+      <nav class="nav-actions" aria-label="Navigasi utama">
+        <button class="btn ghost" id="open-about" aria-haspopup="dialog" aria-controls="dialog-about">Tentang</button>
+        <button class="btn">Masuk</button>
+        <button class="btn primary" id="open-register" aria-haspopup="dialog" aria-controls="dialog-register">Daftar Guru</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="rgba(255,255,255,.08)" d="M0,160L60,176C120,192,240,224,360,229.3C480,235,600,213,720,186.7C840,160,960,128,1080,144C1200,160,1320,224,1380,256L1440,288L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
+      </svg>
+      <div class="hero-grid">
+        <div class="reveal">
+          <p class="sub">Belajar musik, bukan sekadar nada—tapi cara pulang ke diri.</p>
+          <h2>Temukan <em>guru</em>, <em>kelas</em>, dan <em>irama</em> yang menyatu dengan ritme hidupmu.</h2>
+          <p class="lead">Dari gitar akustik sampai violin klasik, dari vokal panggung sampai produksi digital. Kurasi kelas terbaik, transparan harga, jadwal fleksibel, dan review jujur.</p>
+
+          <div class="searchbar" role="search">
+            <input id="search" type="search" placeholder="Cari: gitar pemula, vokal panggung, teori musik, dll…" aria-label="Cari kelas musik"/>
+            <button class="btn" id="btn-clear" aria-label="Bersihkan pencarian">Bersihkan</button>
+            <button class="btn primary" id="btn-search">Cari Kelas</button>
+          </div>
+
+          <div class="stats" aria-hidden="true">
+            <div class="stat"><strong>+1.200</strong><div>Guru Terverifikasi</div></div>
+            <div class="stat"><strong>+4.8</strong><div>Rerata Rating</div></div>
+            <div class="stat"><strong>40K</strong><div>Sesi / bulan</div></div>
+          </div>
+        </div>
+        <div class="reveal" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?q=80&w=1200&auto=format&fit=crop" alt="Ilustrasi alat musik dan headphone" style="border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow);"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filters container">
+      <div class="filterbar" role="toolbar" aria-label="Filter kelas">
+        <button class="chip active" data-filter="all">Semua</button>
+        <button class="chip" data-filter="gitar">Gitar</button>
+        <button class="chip" data-filter="piano">Piano</button>
+        <button class="chip" data-filter="vokal">Vokal</button>
+        <button class="chip" data-filter="drum">Drum</button>
+        <button class="chip" data-filter="violin">Violin</button>
+        <button class="chip" data-filter="produksi">Produksi</button>
+        <span style="flex:1"></span>
+        <label class="chip" style="cursor:default">
+          <span style="opacity:.85;margin-right:.4rem">Harga ≤</span>
+          <input id="price" type="range" min="50" max="500" value="500" step="10" aria-label="Filter harga maksimum"/>
+          <span id="price-value" style="margin-left:.4rem">Rp500k</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- CARDS GRID -->
+    <section class="container" id="cards" aria-live="polite">
+      <div class="grid">
+        <!-- Kartu contoh; gunakan data-* untuk filter -->
+        <article class="card reveal" data-category="gitar" data-title="Gitar Akustik Pemula" data-price="120">
+          <div class="thumb"><span class="badge">Gitar • Offline</span></div>
+          <div class="content">
+            <h3 class="title">Gitar Akustik Pemula</h3>
+            <div class="meta"><span>Coach: Fikri</span><span class="stars" aria-label="Rating 4.9">★★★★★</span></div>
+            <div class="meta"><span>8 pertemuan</span><span class="price">Rp120k/sesi</span></div>
+            <div class="actions">
+              <button class="btn ghost">Detail</button>
+              <button class="btn primary enroll" data-class="Gitar Akustik Pemula">Daftar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="piano" data-title="Piano Pop Modern" data-price="180">
+          <div class="thumb"><span class="badge">Piano • Online</span></div>
+          <div class="content">
+            <h3 class="title">Piano Pop Modern</h3>
+            <div class="meta"><span>Coach: Angel</span><span class="stars" aria-label="Rating 4.7">★★★★☆</span></div>
+            <div class="meta"><span>10 pertemuan</span><span class="price">Rp180k/sesi</span></div>
+            <div class="actions">
+              <button class="btn ghost">Detail</button>
+              <button class="btn primary enroll" data-class="Piano Pop Modern">Daftar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="vokal" data-title="Vokal Panggung & Breathing" data-price="200">
+          <div class="thumb"><span class="badge">Vokal • Online</span></div>
+          <div class="content">
+            <h3 class="title">Vokal Panggung & Breathing</h3>
+            <div class="meta"><span>Coach: Rani</span><span class="stars" aria-label="Rating 5.0">★★★★★</span></div>
+            <div class="meta"><span>6 pertemuan</span><span class="price">Rp200k/sesi</span></div>
+            <div class="actions">
+              <button class="btn ghost">Detail</button>
+              <button class="btn primary enroll" data-class="Vokal Panggung &amp; Breathing">Daftar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="drum" data-title="Drum Rock Solid" data-price="150">
+          <div class="thumb"><span class="badge">Drum • Studio</span></div>
+          <div class="content">
+            <h3 class="title">Drum Rock Solid</h3>
+            <div class="meta"><span>Coach: Bima</span><span class="stars" aria-label="Rating 4.6">★★★★☆</span></div>
+            <div class="meta"><span>8 pertemuan</span><span class="price">Rp150k/sesi</span></div>
+            <div class="actions">
+              <button class="btn ghost">Detail</button>
+              <button class="btn primary enroll" data-class="Drum Rock Solid">Daftar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="violin" data-title="Violin Klasik Dasar" data-price="220">
+          <div class="thumb"><span class="badge">Violin • Offline</span></div>
+          <div class="content">
+            <h3 class="title">Violin Klasik Dasar</h3>
+            <div class="meta"><span>Coach: Sora</span><span class="stars" aria-label="Rating 4.9">★★★★★</span></div>
+            <div class="meta"><span>12 pertemuan</span><span class="price">Rp220k/sesi</span></div>
+            <div class="actions">
+              <button class="btn ghost">Detail</button>
+              <button class="btn primary enroll" data-class="Violin Klasik Dasar">Daftar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="produksi" data-title="Produksi Musik DAW" data-price="250">
+          <div class="thumb"><span class="badge">Produksi • Online</span></div>
+          <div class="content">
+            <h3 class="title">Produksi Musik DAW</h3>
+            <div class="meta"><span>Coach: Rio</span><span class="stars" aria-label="Rating 4.8">★★★★★</span></div>
+            <div class="meta"><span>5 pertemuan</span><span class="price">Rp250k/sesi</span></div>
+            <div class="actions">
+              <button class="btn ghost">Detail</button>
+              <button class="btn primary enroll" data-class="Produksi Musik DAW">Daftar</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container cta">
+      <div class="cta-inner reveal">
+        <div>
+          <h3 style="margin:0 0 8px">Buka kelasmu di DoNkerMusic</h3>
+          <p style="margin:0 0 16px;color:#d4defb">Guru berhak atas 90% bagi hasil, dashboard sederhana, penjadwalan fleksibel, dan promosi otomatis. Musik itu dialog; kami menyiapkan panggungnya.</p>
+          <div class="actions">
+            <button class="btn" id="open-register2">Pelajari Skema</button>
+            <button class="btn primary" id="open-register3">Mulai Daftar</button>
+          </div>
+        </div>
+        <div aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop" alt="Mixer audio dan kontrol" style="border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow);"/>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <div>© <span id="year"></span> DoNkerMusic</div>
+      <div style="opacity:.8">“Musik adalah cara keberanian menata sunyi.”</div>
+    </div>
+  </footer>
+
+  <!-- DIALOGS -->
+  <dialog id="dialog-register" style="border:none;border-radius:20px;max-width:min(720px, 92vw);background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05));color:var(--ice)" aria-label="Form pendaftaran guru">
+    <form method="dialog" style="padding:18px 16px 8px">
+      <h3 style="margin:6px 0 10px">Daftar sebagai Guru</h3>
+      <p style="margin:0 0 12px;opacity:.9">Isi singkat, kami hubungi 1×24 jam.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label>Nama<input required style="width:100%"/></label>
+        <label>Instrumen utama<input required style="width:100%"/></label>
+        <label>Email<input type="email" required style="width:100%"/></label>
+        <label>Harga per sesi (Rp)<input type="number" min="0" step="5000" style="width:100%"/></label>
+        <label style="grid-column:1/-1">Tentang Anda<textarea rows="3" style="width:100%"></textarea></label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:.6rem;margin-top:12px">
+        <button class="btn" value="cancel">Batal</button>
+        <button class="btn primary" value="submit">Kirim</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-about" style="border:none;border-radius:20px;max-width:min(720px, 92vw);background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05));color:var(--ice)" aria-label="Tentang platform">
+    <form method="dialog" style="padding:18px 16px 10px">
+      <h3 style="margin:6px 0 10px">Tentang DoNkerMusic</h3>
+      <p style="margin:0 0 10px;opacity:.95">Kami percaya belajar musik adalah upaya merawat rasa ingin tahu. Pasar kami dikurasi: setiap guru diverifikasi portofolionya, tiap kelas diberi transparansi harga, dan ulasan tidak bisa dihapus—hanya ditanggapi. Putih-biru donker bukan sekadar warna, tapi niat: jernih, dalam, dan berani.</p>
+      <div style="display:flex;justify-content:flex-end;gap:.6rem;margin-top:12px"><button class="btn primary" value="cancel">Tutup</button></div>
+    </form>
+  </dialog>
+
+  <script>
+    // Tahun dinamis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // IntersectionObserver untuk reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Floating musical notes (CSS + JS)
+    const NOTES = ['♪','♫','♬','♩','♭'];
+    const layer = document.getElementById('notes-layer');
+    function spawnNote(){
+      const n = document.createElement('div');
+      n.className = 'note';
+      n.textContent = NOTES[Math.floor(Math.random()*NOTES.length)];
+      const size = 14 + Math.random()*20; // px
+      n.style.left = Math.random()*100 + 'vw';
+      n.style.fontSize = size + 'px';
+      n.style.opacity = 0.1 + Math.random()*0.2;
+      const drift = (Math.random()*60 - 30) + 'px';
+      const dur = 12 + Math.random()*10; // s
+      const delay = Math.random()*2;
+      n.animate([
+        { transform: `translateY(0) translateX(0)`, offset: 0 },
+        { transform: `translateY(-110vh) translateX(${drift})`, offset: 1 }
+      ], { duration: dur*1000, delay: delay*1000, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      layer.appendChild(n);
+      setTimeout(()=> layer.removeChild(n), (dur+2)*1000);
+    }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      setInterval(spawnNote, 700);
+    }
+
+    // Dialogs
+    const register = document.getElementById('dialog-register');
+    const about = document.getElementById('dialog-about');
+    const openers = ['open-register','open-register2','open-register3'];
+    openers.forEach(id=> document.getElementById(id)?.addEventListener('click', ()=> register.showModal()));
+    document.getElementById('open-about').addEventListener('click', ()=> about.showModal());
+
+    // Filter chip logic
+    const chips = document.querySelectorAll('.chip[data-filter]');
+    const grid = document.querySelector('.grid');
+    function applyFilters(){
+      const active = document.querySelector('.chip.active')?.dataset.filter || 'all';
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const pmax = +document.getElementById('price').value;
+      const cards = grid.querySelectorAll('.card');
+      let count = 0;
+      cards.forEach(c => {
+        const cat = c.dataset.category;
+        const title = c.dataset.title.toLowerCase();
+        const price = +c.dataset.price;
+        const okCat = (active==='all' || active===cat);
+        const okSearch = (!q || title.includes(q));
+        const okPrice = (price <= pmax);
+        const show = okCat && okSearch && okPrice;
+        c.style.display = show ? '' : 'none';
+        if (show) count++;
+      });
+      document.getElementById('cards').setAttribute('aria-label', `Menampilkan ${count} kelas`);
+    }
+    chips.forEach(ch => ch.addEventListener('click', () => {
+      chips.forEach(x=>x.classList.remove('active'));
+      ch.classList.add('active');
+      applyFilters();
+    }));
+    document.getElementById('price').addEventListener('input', e => {
+      document.getElementById('price-value').textContent = 'Rp' + e.target.value + 'k';
+      applyFilters();
+    });
+    document.getElementById('btn-search').addEventListener('click', applyFilters);
+    document.getElementById('search').addEventListener('input', applyFilters);
+    document.getElementById('btn-clear').addEventListener('click', ()=>{ document.getElementById('search').value=''; applyFilters(); });
+
+    // Enroll modal quick feedback
+    document.querySelectorAll('.enroll').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const cls = btn.dataset.class;
+        register.showModal();
+        register.querySelector('h3').textContent = 'Daftar minat: ' + cls;
+      })
+    })
+  </script>
+</body>
+</html>
+</body>
+</html>
+
